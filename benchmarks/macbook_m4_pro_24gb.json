@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1",
+  "project": "LocalKoder v0.6.0",
+  "claim": "First GPU-aware, native multi-modality AI coding harness on GitHub",
+  "hardware": {
+    "machine": "Apple MacBook Pro 14-inch (M4 Pro)",
+    "cpu_cores": "10P + 4E",
+    "unified_memory_gib": 24.0,
+    "memory_bandwidth_gbps": 273.0,
+    "os": "macOS 26.5 (arm64)",
+    "iogpu_wired_limit_mb": 0,
+    "metal_default_working_set_gb": 17.8,
+    "kernel_panics_across_30plus_runs": 0
+  },
+  "live_8harness_footprint_and_gpu_awareness": {
+    "measured_at": "2026-12-09 08:32:43 CET",
+    "protocol": "6.0s PTY settle, 6 RSS/CPU samples at 0.5s intervals, median of 3 cold --version runs via /usr/bin/time -l",
+    "localkoder_gpu_probes": {
+      "hw_probe_cold_ms": 19.16,
+      "hw_probe_warm_ms": 0.002,
+      "live_gpu_telemetry_ms": 54.78,
+      "model_fit_picker_ms": 15.91,
+      "models_scored": 67,
+      "media_compat_ms": 0.1,
+      "media_models_scored": 20,
+      "realtime_voice_probe_ms": 13.86,
+      "realtime_top_model": "Qwen4-35B-A3B (UD-Q2_K_XL · 14.6G active)"
+    },
+    "harnesses": [
+      {"id": "localkoder_v06", "name": "LocalKoder v0.6 (Full Web + MCP + Studio Server)", "cold_boot_ms": 48.8, "cold_boot_peak_rss_mb": 25.1, "idle_rss_mb": 39.5, "idle_cpu_pct": 0.0, "desktop_app_wkwebview_rss_mb": 103.0, "native_gpu_probe": true, "native_gpu_swap": true, "native_multimodal_gen": true},
+      {"id": "pi_rust_0123", "name": "Pi-Rust 0.1.23", "cold_boot_ms": 7.9, "cold_boot_peak_rss_mb": 8.8, "idle_rss_mb": 29.2, "idle_cpu_pct": 0.0, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
+      {"id": "claude_code", "name": "Claude Code 2.1.339", "cold_boot_ms": 13.7, "cold_boot_peak_rss_mb": 23.2, "idle_rss_mb": 150.8, "idle_cpu_pct": 0.03, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
+      {"id": "opencode_2032", "name": "OpenCode 2.0.32", "cold_boot_ms": 47.8, "cold_boot_peak_rss_mb": 93.5, "idle_rss_mb": 216.8, "idle_cpu_pct": 0.38, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
+      {"id": "codex_cli", "name": "OpenAI Codex CLI 0.173.0", "cold_boot_ms": 35.6, "cold_boot_peak_rss_mb": 20.0, "idle_rss_mb": 229.5, "idle_cpu_pct": 0.0, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
+      {"id": "pi_075", "name": "Pi 0.75.5", "cold_boot_ms": 332.3, "cold_boot_peak_rss_mb": 159.1, "idle_rss_mb": 275.1, "idle_cpu_pct": 0.0, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
+      {"id": "qwen_code", "name": "Qwen Code 0.29.7", "cold_boot_ms": 36.1, "cold_boot_peak_rss_mb": 49.5, "idle_rss_mb": 321.8, "idle_cpu_pct": 0.65, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
+      {"id": "copilot_cli", "name": "GitHub Copilot CLI 1.0.105", "cold_boot_ms": 48.5, "cold_boot_peak_rss_mb": 48.0, "idle_rss_mb": 811.3, "idle_cpu_pct": 78.48, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false}
+    ]
+  },
+  "live_5way_native_gpu_awareness_and_safe_swap_proof": {
+    "measured_at": "2026-12-09 08:52 CET",
+    "task": "Native tools only: (1) probe Metal 17.8 GB safe budget & live wired/swap, (2) rank Qwen4 #1 quant, (3) safely swap LLM -> FLUX.2 Klein 4B PNG -> wipe -> reload LLM -> build index.html",
+    "results": [
+      {
+        "harness": "LocalKoder v0.6",
+        "score": "3/3 PASS",
+        "total_wall_s": 117.59,
+        "swap_cycle_s": 65.4,
+        "unload_s": 1.6,
+        "wired_before_gib": 18.0,
+        "wired_after_unload_gib": 4.62,
+        "flux2_klein4b_s": 49.8,
+        "flux2_peak_wired_gb": 8.1,
+        "cache_auto_wiped_gb": 4.3,
+        "reload_s": 11.8,
+        "post_reload_html_s": 52.19,
+        "real_png": "768x512 (346 KB)",
+        "proof_asset": "assets/benchmarks/live_swap_proof_hero.png",
+        "kernel_panics": 0
+      },
+      {"harness": "Pi 0.75.5", "score": "0/3 FAIL", "wall_s": 90.01, "timed_out": true, "turns": 3, "real_png": false, "html": false},
+      {"harness": "Pi-Rust 0.1.23", "score": "0/3 FAIL", "wall_s": 90.01, "timed_out": true, "turns": 4, "real_png": false, "html": false},
+      {"harness": "Qwen Code 0.29.7", "score": "0/3 FAIL", "wall_s": 280.03, "timed_out": true, "turns": 2, "first_prompt_tokens": 15402, "first_prefill_s": 103.98, "real_png": false, "html": false},
+      {"harness": "OpenCode 2.0.32", "score": "0/3 FAIL", "wall_s": 0.36, "real_png": false, "html": false, "note": "No native GPU/swap tool"}
+    ]
+  },
+  "live_realtime_voice_and_studio_pro": {
+    "realtime_voice_speech_turn": {"ok": true, "llm_ms": 2126, "tts_ms": 3456, "total_ms": 5583.0, "pcm24k_bytes": 305664, "audio_s": 6.37, "cost_usd": 0.0},
+    "realtime_voice_tool_turn": {"ok": true, "total_ms": 5413.0, "tool_calls": ["book_table"], "cost_usd": 0.0},
+    "realtime_sms_turn": {"ok": true, "total_ms": 3185.7, "cost_usd": 0.0},
+    "studio_pro_on_localkoder_codebase": {
+      "rag_index_ms": 350.6,
+      "rag_query_ms": 9.5,
+      "rag_hits": 5,
+      "sysmap_scan_ms": 293.2,
+      "sysmap_nodes": 64,
+      "sysmap_edges": 135,
+      "egress_reflex_prune_ms": 34.88,
+      "tools_total": 30,
+      "tools_after_pruning": 6,
+      "prompt_tokens_saved_per_turn": 3542
+    }
+  },
+  "coding_and_tool_benchmarks_ud_q2_k_xl": {
+    "ttl_cache_16k": [
+      {"harness": "LocalKoder (clean low)", "pass": true, "wall_s": 78.78, "turns": 6, "first_prompt_tokens": 141, "gen_tokens": 1772},
+      {"harness": "LocalKoder v2 (busy auto)", "pass": true, "wall_s": 103.77, "turns": 3, "first_prompt_tokens": 1365, "gen_tokens": 1088},
+      {"harness": "Pi 0.75.5 (clean)", "pass": true, "wall_s": 61.96, "turns": 4, "first_prompt_tokens": 1586, "gen_tokens": 1209},
+      {"harness": "Pi-Rust 0.1.23 (busy)", "pass": true, "wall_s": 214.97, "turns": 3, "first_prompt_tokens": 2472, "gen_tokens": 1379},
+      {"harness": "Qwen Code 0.29.5", "pass": false, "wall_s": 3.01, "turns": 0, "first_prompt_tokens": 16760, "error": "HTTP 400 ctx overflow"},
+      {"harness": "OpenCode 2.0.32", "pass": false, "wall_s": 1.56, "turns": 0, "first_prompt_tokens": 21561, "error": "HTTP 400 ctx overflow"}
+    ],
+    "ttl_cache_32k_all5": [
+      {"harness": "LocalKoder v0.6", "pass": true, "wall_s": 111.05, "turns": 3, "first_prompt_tokens": 1225, "first_prefill_s": 15.64, "gen_tokens": 1950, "avg_tg_tok_s": 21.15},
+      {"harness": "Pi 0.75.5", "pass": true, "wall_s": 89.59, "turns": 3, "first_prompt_tokens": 1697, "first_prefill_s": 24.52, "gen_tokens": 1497, "avg_tg_tok_s": 24.73},
+      {"harness": "Pi-Rust 0.1.23", "pass": true, "wall_s": 70.71, "turns": 3, "first_prompt_tokens": 2583, "first_prefill_s": 23.69, "gen_tokens": 1173, "avg_tg_tok_s": 26.26},
+      {"harness": "Qwen Code 0.29.5", "pass": true, "wall_s": 391.35, "turns": 4, "first_prompt_tokens": 16871, "first_prefill_s": 206.35, "gen_tokens": 1230},
+      {"harness": "OpenCode 2.0.32", "pass": false, "timed_out": true, "wall_s": 480.03, "turns": 3, "total_prompt_tokens": 26594}
+    ],
+    "blender_53_mcp_16k": [
+      {"harness": "LocalKoder", "pass": true, "mcp_verified": true, "wall_s": 238.39, "turns": 6, "first_prompt_tokens": 212},
+      {"harness": "Pi 0.75.5", "pass": false, "timed_out": true, "mcp_verified": false, "wall_s": 240.03, "turns": 6, "first_prompt_tokens": 1706},
+      {"harness": "OpenCode 2.0.32", "pass": false, "mcp_verified": false, "wall_s": 22.67, "error": "HTTP 400 (21561 > 16384)"}
+    ],
+    "five_modality_game_studio_16k": {
+      "localkoder_single_swap": {"verdict": "PASS_5MOD", "modalities": "5/5", "zero_external_urls": true, "kernel_panics": 0, "cache_auto_wiped_gb": 93.85, "unload_qwen4_s": 1.6, "reload_qwen4_s": 16.9},
+      "stock_harnesses_16k": [
+        {"harness": "Pi 0.75.5", "modalities": "0/5", "verdict": "FAIL_TIMEOUT", "wall_s": 300.03},
+        {"harness": "Pi-Rust 0.1.23", "modalities": "0/5", "verdict": "CRASH_CTX_OVERFLOW", "wall_s": 51.28},
+        {"harness": "Qwen Code 0.29.5", "modalities": "0/5", "verdict": "CRASH_CTX_OVERFLOW", "wall_s": 1.05},
+        {"harness": "OpenCode 2.0.32", "modalities": "0/5", "verdict": "CRASH_CTX_OVERFLOW", "wall_s": 13.43}
+      ]
+    },
+    "localkoder_production_evals": {
+      "eval_6task_composite": 85.3,
+      "eval_6task_pass": "6/6",
+      "terraform_114_aws_v5": {"pass": "7/7", "wall_s": 123.3, "avg_tok_s": 24.97},
+      "python_multifile_debug": {"pass": "6/6", "wall_s": 130.3, "avg_tok_s": 24.88}
+    }
+  },
+  "qwen4_quantization_showdown": [
+    {"engine": "llama.cpp (patched --fit + mmap)", "quant": "UD-Q2_K_XL", "rank_24gb": 1, "active_weights_gib": 14.59, "peak_wired_gib": 19.13, "swap_delta_gib": 0.49, "peak_decode_tok_s": 37.9, "coding_decode_tok_s": 31.04, "prompt_eval_tok_s_range": [87.3, 112.8], "quality_4task_score": "4/4", "vision_mmproj_gpu_gib": 0.0, "status": "PASS"},
+    {"engine": "llama.cpp (patched --fit + mmap)", "quant": "UD-IQ3_XXS", "rank_24gb": 2, "active_weights_gib": 15.57, "peak_wired_gib": 18.88, "swap_delta_gib": 1.62, "peak_decode_tok_s": 27.8, "coding_decode_tok_s": 18.71, "prompt_eval_tok_s_range": [44.4, 87.9], "quality_4task_score": "4/4", "vision_mmproj_gpu_gib": 0.0, "status": "PASS"},
+    {"engine": "llama.cpp (patched --fit + mmap)", "quant": "UD-Q3_K_XL", "rank_24gb": 3, "active_weights_gib": 17.57, "peak_wired_gib": 19.29, "swap_delta_gib": 2.01, "peak_decode_tok_s": 22.8, "coding_decode_tok_s": 13.04, "prompt_eval_tok_s_range": [25.0, 39.1], "quality_4task_score": "3/4", "vision_mmproj_gpu_gib": 0.0, "status": "TIGHT"},
+    {"engine": "oMLX 0.8.5", "quant": "oQ3e-MTP (SSD PLE)", "rank_24gb": null, "active_weights_gib": 17.66, "ssd_ple_gib": 11.92, "peak_wired_gib": 20.22, "swap_delta_gib": 6.02, "peak_decode_tok_s": 0.0, "quality_4task_score": "0/4", "status": "HTTP_507_OR_OOM_KILL"},
+    {"engine": "Ollama 0.40.16", "quant": "official (36-37 GB) / local Modelfile", "rank_24gb": null, "active_weights_gib": 36.0, "peak_decode_tok_s": 0.0, "quality_4task_score": "0/4", "status": "HTTP_400_SHARDED_HTTP_500_TOKENIZER"}
+  ]
+}

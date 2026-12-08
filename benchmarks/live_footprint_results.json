@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-12-09 08:32:43 CET",
+  "platform": "Darwin 26.5 (arm64)",
+  "gpu_probes": {
+    "chip": "Apple M4 Pro",
+    "total_ram_gb": 24.0,
+    "gpu_budget_gb": 17.8,
+    "bandwidth_gbps": 273.0,
+    "wired_limit_mb": 0,
+    "live_wired_gib": 5.06,
+    "live_swap_gib": 3.95,
+    "hw_probe_cold_ms": 19.16,
+    "hw_probe_warm_ms": 0.002,
+    "live_gpu_telemetry_ms": 54.78,
+    "model_fit_picker_ms": 15.91,
+    "models_scored": 67,
+    "media_compat_ms": 0.1,
+    "media_models_scored": 20,
+    "realtime_voice_probe_ms": 13.86,
+    "realtime_top_model": "Qwen4-35B-A3B (UD-Q2_K_XL \u00b7 14.6G active)"
+  },
+  "harnesses": {
+    "localkoder_cli": {
+      "label": "LocalKoder v0.6 (Full Server)",
+      "installed": true,
+      "version_output": "LK (LocalKoder) 0.6.0",
+      "cold_boot_ms": 48.8,
+      "cold_boot_peak_rss_mb": 25.1,
+      "stayed_alive": true,
+      "idle_rss_mb": 39.5,
+      "peak_idle_rss_mb": 39.5,
+      "idle_cpu_pct": 0.0,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": true,
+        "native_gpu_swap": true,
+        "native_media_studio": true
+      }
+    },
+    "pi": {
+      "label": "Pi 0.75.5",
+      "installed": true,
+      "version_output": "0.75.5",
+      "cold_boot_ms": 332.3,
+      "cold_boot_peak_rss_mb": 159.1,
+      "stayed_alive": true,
+      "idle_rss_mb": 275.1,
+      "peak_idle_rss_mb": 275.1,
+      "idle_cpu_pct": 0.0,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": false
+      }
+    },
+    "pi_rust": {
+      "label": "Pi-Rust 0.1.23",
+      "installed": true,
+      "version_output": "pi 0.1.23 (590d6189 2026-07-28T17:20:03.245136000Z)",
+      "cold_boot_ms": 7.9,
+      "cold_boot_peak_rss_mb": 8.8,
+      "stayed_alive": true,
+      "idle_rss_mb": 29.2,
+      "peak_idle_rss_mb": 29.2,
+      "idle_cpu_pct": 0.0,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": false
+      }
+    },
+    "qwen_code": {
+      "label": "Qwen Code 0.29.7",
+      "installed": true,
+      "version_output": "0.29.7",
+      "cold_boot_ms": 36.1,
+      "cold_boot_peak_rss_mb": 49.5,
+      "stayed_alive": true,
+      "idle_rss_mb": 321.8,
+      "peak_idle_rss_mb": 321.8,
+      "idle_cpu_pct": 0.65,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": false
+      }
+    },
+    "opencode": {
+      "label": "OpenCode 2.0.32",
+      "installed": true,
+      "version_output": "opencode v2.0.32",
+      "cold_boot_ms": 47.8,
+      "cold_boot_peak_rss_mb": 93.5,
+      "stayed_alive": true,
+      "idle_rss_mb": 216.8,
+      "peak_idle_rss_mb": 216.8,
+      "idle_cpu_pct": 0.38,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": false
+      }
+    },
+    "claude_code": {
+      "label": "Claude Code CLI",
+      "installed": true,
+      "version_output": "2.1.339 (Claude Code)",
+      "cold_boot_ms": 13.7,
+      "cold_boot_peak_rss_mb": 23.2,
+      "stayed_alive": true,
+      "idle_rss_mb": 150.8,
+      "peak_idle_rss_mb": 150.8,
+      "idle_cpu_pct": 0.03,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": true
+      }
+    },
+    "codex_cli": {
+      "label": "OpenAI Codex CLI",
+      "installed": true,
+      "version_output": "codex-cli 0.173.0",
+      "cold_boot_ms": 35.6,
+      "cold_boot_peak_rss_mb": 20.0,
+      "stayed_alive": true,
+      "idle_rss_mb": 229.5,
+      "peak_idle_rss_mb": 229.6,
+      "idle_cpu_pct": 0.0,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": true
+      }
+    },
+    "copilot_cli": {
+      "label": "GitHub Copilot CLI",
+      "installed": true,
+      "version_output": "GitHub Copilot CLI 1.0.105.",
+      "cold_boot_ms": 48.5,
+      "cold_boot_peak_rss_mb": 48.0,
+      "stayed_alive": true,
+      "idle_rss_mb": 811.3,
+      "peak_idle_rss_mb": 839.3,
+      "idle_cpu_pct": 78.48,
+      "samples": 6,
+      "help_capabilities": {
+        "native_gpu_probe": false,
+        "native_gpu_swap": false,
+        "native_media_studio": false
+      }
+    }
+  }
+}

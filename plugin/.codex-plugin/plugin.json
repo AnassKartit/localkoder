@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "localkoder",
+  "version": "1.5.0",
+  "description": "Search, download, run, evict, and GPU-safely swap local AI LLMs (Qwen 4, Gemma 4) & multimodal models (FLUX.2, LTX-2.5 I2VA, Stable Audio 3, Kokoro-82M) on Apple Silicon/CUDA, plus live WordPress FSE builder & Modal/RunPod overflow.",
+  "author": {
+    "name": "Anass Kartit",
+    "url": "https://github.com/AnassKartit"
+  },
+  "license": "MIT",
+  "keywords": [
+    "local-ai",
+    "mcp-app",
+    "gpu-swap",
+    "qwen4",
+    "flux2",
+    "ltx-2.5",
+    "wordpress",
+    "apple-silicon"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LocalKoder: Local AI Models & GPU Studio",
+        "shortDescription": "Search, download, run, evict & swap local LLMs + AI media ($0)",
+        "longDescription": "Universal local AI engine for Codex App, Antigravity Desktop, and Claude Desktop. Search HuggingFace GGUFs scored for your GPU, download safely, load/evict/swap local LLMs on :8897/v1, generate FLUX.2 art + LTX-2.5 video + Stable Audio 3 + Kokoro voice in one GPU swap, build live WordPress sites, or overflow to Modal ($30/mo free credits) / RunPod.",
+        "developerName": "Anass Kartit",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "defaultPrompt": [
+          "Open the LocalKoder Model Studio and check what local AI models fit my Mac",
+          "Search HuggingFace for Qwen 4 GGUF models that fit my GPU and load the best quant",
+          "Evict my current local LLM and generate a FLUX.2 hero image + LTX-2.5 video in one safe GPU swap"
+        ],
+        "brandColor": "#2DD4BF"
+      }
+    }
+  }
+}

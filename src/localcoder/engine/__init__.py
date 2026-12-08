@@ -1,0 +1,77 @@
+"""Standalone local + remote GPU engine for LocalCoder (zero localfit dependency required)."""
+from localcoder.engine.hardware import (
+    build_optimal_launch_cmd,
+    estimate_tok_s,
+    evaluate_quant_fit,
+    get_calibration_factor,
+    get_hardware_profile,
+    get_live_memory,
+    lookup_memory_bandwidth_gbps,
+    max_safe_model_gb,
+    record_measured_speed,
+)
+from localcoder.engine.monitor import (
+    collect_live_snapshot,
+    render_monitor_view,
+    run_live_bench,
+    run_live_monitor,
+)
+from localcoder.engine.catalog import (
+    ModelSpec,
+    discover_live_local_models,
+    fetch_models_dev_catalog,
+    get_quality_label,
+    get_quant_quality,
+    list_picker_entries,
+    parse_model_spec,
+    pick_best_quant,
+    search_hf_gguf,
+    survey_hf_quants,
+)
+from localcoder.engine.stack import (
+    get_active_llm,
+    load_stack,
+    save_stack,
+    set_modality_endpoint,
+)
+from localcoder.engine.remote_gpu import (
+    get_credential,
+    get_remote_status,
+    modal_connect,
+    runpod_fetch_gpus,
+    runpod_launch,
+    runpod_list_pods,
+    runpod_stop_pod,
+    save_credential,
+    stop_all_remote,
+)
+
+__all__ = [
+    "ModelSpec",
+    "discover_live_local_models",
+    "evaluate_quant_fit",
+    "fetch_models_dev_catalog",
+    "get_active_llm",
+    "get_credential",
+    "get_hardware_profile",
+    "get_live_memory",
+    "get_quality_label",
+    "get_quant_quality",
+    "get_remote_status",
+    "list_picker_entries",
+    "load_stack",
+    "max_safe_model_gb",
+    "modal_connect",
+    "parse_model_spec",
+    "pick_best_quant",
+    "runpod_fetch_gpus",
+    "runpod_launch",
+    "runpod_list_pods",
+    "runpod_stop_pod",
+    "save_credential",
+    "save_stack",
+    "search_hf_gguf",
+    "set_modality_endpoint",
+    "stop_all_remote",
+    "survey_hf_quants",
+]

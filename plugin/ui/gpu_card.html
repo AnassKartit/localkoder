@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LocalKoder GPU Card</title>
+<style>
+body{margin:0;padding:10px;background:#0b0d14;color:#f8fafc;font:12.5px/1.45 -apple-system,system-ui,sans-serif}
+.card{background:#131722;border:1px solid rgba(56,189,248,0.28);border-radius:12px;padding:12px 14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font:600 11px ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:99px;background:rgba(45,212,191,0.14);color:#99f6e4;border:1px solid rgba(45,212,191,0.38)}
+.bar{height:7px;border-radius:99px;background:#080a10;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8,#a855f7)}
+.meta{font:11px ui-monospace,Menlo,monospace;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="row"><div style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:6px;background:radial-gradient(circle at 26% 22%,#0ea5e9 0%,#0d2547 52%,#07101f 100%);border:1px solid rgba(125,211,252,0.32);display:inline-flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 128 128" fill="none"><path d="M32 24h16v80H32z" fill="#f8fafc"/><path d="M48 64L80 24h19L65 66z" fill="#7dd3fc"/><path d="M54 60h14l32 44H80z" fill="#34d399"/><path d="M94 56l7 8-7 8-7-8z" fill="#fbbf24"/></svg></span><b id="t">LocalKoder GPU Status</b></div><span class="pill" id="p">Probing...</span></div>
+  <div class="bar"><div class="fill" id="f" style="width:15%"></div></div>
+  <div class="meta" id="m">Waiting for live telemetry from host...</div>
+</div>
+<script>
+let _id = 1; const _cb = new Map();
+window.addEventListener('message', (ev) => {
+  const m = ev.data; if (!m || typeof m !== 'object') return;
+  if (m.id && _cb.has(m.id)) { _cb.get(m.id)(m.result); _cb.delete(m.id); }
+  if (m.method === 'ui/notifications/tool-result' && m.params) render(m.params.structuredContent || m.params);
+});
+function rpc(method, params) {
+  return new Promise(res => { const id = _id++; _cb.set(id, res); window.parent.postMessage({ jsonrpc: '2.0', id, method, params: params || {} }, '*'); });
+}
+function render(d) {
+  if (!d) return;
+  const hw = d.hardware || {}, mem = d.memory || d.live_memory || {};
+  const w = Number(mem.wired_gib || d.wired_gb || 0), b = Number(hw.gpu_budget_gb || 17.8);
+  const live = d.live_models || d.loaded_local_llms || [];
+  const active = d.model || (live[0] && live[0].model) || '';
+  const apiBase = d.api_base || (live[0] && live[0].api_base) || '';
+  document.getElementById('t').textContent = active ? `Loaded: ${active}` : (d.headline || hw.chip || 'LocalKoder GPU');
+  document.getElementById('p').textContent = `${w.toFixed(1)} / ${b.toFixed(1)} GB`;
+  document.getElementById('f').style.width = Math.min(100, Math.max(5, Math.round(w / Math.max(1, b) * 100))) + '%';
+  document.getElementById('m').textContent = apiBase ? `OpenAI /v1: ${apiBase} · Swap ${Number(mem.swap_gib||0).toFixed(2)}G` : (d.subline || `Swap ${Number(mem.swap_gib||0).toFixed(2)} GiB · Disk Free: ${Number(mem.disk_free_gib||0).toFixed(1)} GiB`);
+}
+(async () => {
+  try { await rpc('ui/initialize', { appInfo: { name: 'LocalKoder GPU Card', version: '2.0.0' }, protocolVersion: '2026-01-26' }); } catch {}
+  try {
+    const r = await rpc('tools/call', { name: 'lk_gpu_status', arguments: {} });
+    const d = r && r.structuredContent ? r.structuredContent : JSON.parse((r && r.content && r.content[0] && r.content[0].text) || '{}');
+    render(d);
+  } catch {}
+})();
+</script>
+</body>
+</html>

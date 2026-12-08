@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LocalKoder Model &amp; GPU Studio</title>
+<style>
+:root{--bg:#0b0d14;--card:#131722;--border:rgba(255,255,255,0.09);--txt:#f8fafc;--dim:#94a3b8;--cyan:#38bdf8;--teal:#2dd4bf;--green:#34d399;--amber:#f59e0b;--red:#f87171;--font:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:var(--bg);color:var(--txt);font:13px/1.45 var(--font)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:8px}
+.mark{width:28px;height:28px;border-radius:8px;background:radial-gradient(circle at 26% 22%,#0ea5e9 0%,#0d2547 52%,#07101f 100%);border:1px solid rgba(125,211,252,0.32);display:flex;align-items:center;justify-content:center}
+.btn{background:#1c2233;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 11px;font:600 12px var(--font);cursor:pointer}
+.btn:hover{border-color:rgba(255,255,255,0.28);background:#242c42}
+.btn.primary{background:#f8fafc;color:#0b0d14;border-color:transparent}
+.btn.danger{background:rgba(248,113,113,0.16);color:#fecaca;border-color:rgba(248,113,113,0.4)}
+.btn.teal{background:rgba(45,212,191,0.16);color:#99f6e4;border-color:rgba(45,212,191,0.42)}
+.gpu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.gpu-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{height:8px;border-radius:99px;background:#090b10;overflow:hidden;margin:8px 0 6px;border:1px solid var(--border)}
+.bar-fill{height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8,#a855f7);transition:width .25s ease}
+.tabs{display:flex;gap:6px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.tab{background:transparent;border:1px solid transparent;color:var(--dim);padding:5px 11px;border-radius:8px;font:600 12px var(--font);cursor:pointer}
+.tab.active{background:#1a2030;color:#fff;border-color:var(--border)}
+.search-row{display:flex;gap:8px;margin-bottom:10px}
+input{flex:1;background:#090b10;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:12.5px var(--font);outline:none}
+input:focus{border-color:var(--teal)}
+.list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
+.item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item-l{min-width:0;display:flex;flex-direction:column;gap:2px}
+.item-t{font:600 12.5px var(--font);color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-s{font:500 11px var(--mono);color:var(--dim)}
+.badge{font:600 10.5px var(--mono);padding:2px 7px;border-radius:99px;border:1px solid var(--border);white-space:nowrap}
+.badge.green{background:rgba(52,211,153,0.14);color:#6ee7b7;border-color:rgba(52,211,153,0.38)}
+.badge.cyan{background:rgba(56,189,248,0.14);color:#7dd3fc;border-color:rgba(56,189,248,0.38)}
+.badge.amber{background:rgba(245,158,11,0.16);color:#fcd34d;border-color:rgba(245,158,11,0.4)}
+.log{margin-top:10px;font:11.5px var(--mono);color:#7dd3fc;background:#07090f;border:1px solid var(--border);border-radius:8px;padding:8px 10px;white-space:pre-wrap;display:none}
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="brand">
+      <div class="mark"><svg width="19" height="19" viewBox="0 0 128 128" fill="none"><path d="M32 24h16v80H32z" fill="#f8fafc"/><path d="M48 64L80 24h19L65 66z" fill="#7dd3fc"/><path d="M54 60h14l32 44H80z" fill="#34d399"/><path d="M94 56l7 8-7 8-7-8z" fill="#fbbf24"/></svg></div>
+      <div>
+        <div style="font:700 14px var(--font)">LocalKoder Model &amp; GPU Studio</div>
+        <div id="hwSub" style="font:11px var(--mono);color:var(--dim)">Connecting to MCP Host...</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn" onclick="refreshAll()">↻ Refresh</button>
+      <button class="btn danger" onclick="evictGpu()">⏏ Evict GPU</button>
+    </div>
+  </div>
+
+  <div class="gpu-card">
+    <div class="gpu-row">
+      <div><b id="activeLbl">No local LLM loaded</b> <span id="activeUrl" style="font:11px var(--mono);color:var(--cyan)"></span></div>
+      <span id="gpuBadge" class="badge cyan">GPU -- / -- GB</span>
+    </div>
+    <div class="bar"><div id="gpuFill" class="bar-fill" style="width:12%"></div></div>
+    <div class="gpu-row" style="font:11px var(--mono);color:var(--dim)">
+      <span id="swapLbl">Swap: --</span>
+      <span id="diskLbl">Disk Free: --</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-t="local" onclick="switchTab('local',this)">Downloaded &amp; Live</button>
+    <button class="tab" data-t="search" onclick="switchTab('search',this)">Search HuggingFace</button>
+    <button class="tab" data-t="bench" onclick="switchTab('bench',this)">Hardware Benchmark</button>
+  </div>
+
+  <div id="pane-local">
+    <div id="localList" class="list"><div class="item-s">Loading downloaded local models...</div></div>
+  </div>
+
+  <div id="pane-search" style="display:none">
+    <div class="search-row">
+      <input id="hfQuery" placeholder="Search GGUF models (e.g. qwen4, gemma-4, deepseek, llama-3.3)..." onkeydown="if(event.key==='Enter')searchHF()" />
+      <button class="btn primary" onclick="searchHF()">Search HF</button>
+    </div>
+    <div id="hfList" class="list"><div class="item-s">Type a model family and click Search HF to check fit for this GPU.</div></div>
+  </div>
+
+  <div id="pane-bench" style="display:none">
+    <div id="benchBox" class="list"><div class="item-s">Click Refresh or switch here to run 5-modality hardware benchmark...</div></div>
+  </div>
+
+  <pre id="statusLog" class="log"></pre>
+
+<script>
+// SEP-1865 MCP App postMessage JSON-RPC 2.0 client
+let _rpcId = 1;
+const _pending = new Map();
+window.addEventListener('message', (ev) => {
+  const m = ev.data;
+  if (!m || typeof m !== 'object') return;
+  if (m.id && _pending.has(m.id)) {
+    const { resolve, reject } = _pending.get(m.id);
+    _pending.delete(m.id);
+    if (m.error) reject(new Error(m.error.message || 'MCP error'));
+    else resolve(m.result);
+  } else if (m.method === 'ui/notifications/tool-result' && m.params) {
+    applyToolPayload(m.params);
+  }
+});
+function rpc(method, params) {
+  return new Promise((resolve, reject) => {
+    const id = _rpcId++;
+    _pending.set(id, { resolve, reject });
+    window.parent.postMessage({ jsonrpc: '2.0', id, method, params: params || {} }, '*');
+    setTimeout(() => { if (_pending.has(id)) { _pending.delete(id); reject(new Error('Host timeout')); } }, 120000);
+  });
+}
+async function callTool(name, args) {
+  const res = await rpc('tools/call', { name, arguments: args || {} });
+  if (res && res.structuredContent) return res.structuredContent;
+  const txt = res && Array.isArray(res.content) ? res.content.map(c => c.text || '').join('\n') : '';
+  try { return JSON.parse(txt); } catch { return { raw: txt }; }
+}
+function esc(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+function setLog(msg) { const el = document.getElementById('statusLog'); el.style.display = 'block'; el.textContent = msg; }
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+  ['local','search','bench'].forEach(k => document.getElementById('pane-' + k).style.display = (k === id ? 'block' : 'none'));
+  if (id === 'bench') loadBenchmark();
+}
+function applyToolPayload(p) {
+  const d = p.structuredContent || p;
+  if (d && d.hardware) renderGpu(d);
+}
+function renderGpu(d) {
+  const hw = d.hardware || {}, mem = d.memory || d.live_memory || {};
+  const wired = Number(mem.wired_gib || 0), bud = Number(hw.gpu_budget_gb || 17.8);
+  const ramGb = hw.total_ram_gb || hw.ram_gb || '--';
+  const pct = Math.min(100, Math.max(4, Math.round((wired / Math.max(1, bud)) * 100)));
+  document.getElementById('hwSub').textContent = `${hw.chip || 'Local GPU'} · ${ramGb} GB RAM · Budget ${bud} GB`;
+  document.getElementById('gpuBadge').textContent = `GPU ${wired.toFixed(1)} / ${bud.toFixed(1)} GB`;
+  document.getElementById('gpuFill').style.width = pct + '%';
+  document.getElementById('swapLbl').textContent = `Swap: ${Number(mem.swap_gib || 0).toFixed(2)} GiB (${mem.pressure || 'normal'})`;
+  document.getElementById('diskLbl').textContent = `Disk Free: ${Number(mem.disk_free_gib || 0).toFixed(1)} GiB`;
+  const live = d.live_models || d.loaded_local_llms || [];
+  if (live.length) {
+    document.getElementById('activeLbl').textContent = `Live: ${live[0].model}`;
+    document.getElementById('activeUrl').textContent = live[0].api_base || '';
+  } else {
+    document.getElementById('activeLbl').textContent = 'No local LLM currently loaded (GPU idle)';
+    document.getElementById('activeUrl').textContent = '';
+  }
+}
+async function refreshAll() {
+  try {
+    const [gpu, ml] = await Promise.all([callTool('lk_gpu_status', {}), callTool('lk_models_list', {})]);
+    renderGpu(gpu);
+    const list = document.getElementById('localList');
+    const live = ml.live_models || [];
+    const dl = ml.downloaded_ggufs || [];
+    if (!live.length && !dl.length) {
+      list.innerHTML = '<div class="item-s">No downloaded GGUFs found yet. Switch to Search HuggingFace to download a model!</div>';
+      return;
+    }
+    const rows = [];
+    for (const m of live) {
+      rows.push(`<div class="item"><div class="item-l"><div class="item-t">● ${esc(m.model)}</div><div class="item-s">${esc(m.api_base)} · ${esc(m.backend || 'local')}</div></div><span class="badge green">LOADED</span></div>`);
+    }
+    for (const g of dl.slice(0, 24)) {
+      const repo = g.repo_id || g.path || g.name;
+      const quant = g.quant || '';
+      rows.push(`<div class="item"><div class="item-l"><div class="item-t">${esc(g.repo_id || g.name)}</div><div class="item-s">${esc(quant)} · ${Number(g.size_gb || 0).toFixed(2)} GB on disk</div></div><button class="btn teal" onclick="runModel(${esc(JSON.stringify(repo))},${esc(JSON.stringify(quant))})">⚡ Load / Swap</button></div>`);
+    }
+    list.innerHTML = rows.join('');
+  } catch (e) { setLog('Refresh error: ' + e.message); }
+}
+async function searchHF() {
+  const q = document.getElementById('hfQuery').value.trim() || 'qwen4';
+  const box = document.getElementById('hfList');
+  box.innerHTML = '<div class="item-s">Searching HuggingFace GGUFs for "' + esc(q) + '"...</div>';
+  try {
+    const d = await callTool('lk_models_search', { query: q, limit: 10 });
+    const rows = d.results || [];
+    if (!rows.length) { box.innerHTML = '<div class="item-s">No matching GGUFs found.</div>'; return; }
+    box.innerHTML = rows.map(r => {
+      const repo = r.repo_id || r.id || '';
+      const bestQ = r.recommended_quant || r.best_quant || 'UD-Q4_K_XL';
+      return `<div class="item"><div class="item-l"><div class="item-t">${esc(repo)}</div><div class="item-s">↓ ${r.downloads || 0} · ♥ ${r.likes || 0} · Recommended: ${esc(bestQ)}</div></div><div style="display:flex;gap:6px"><button class="btn" onclick="downloadModel(${esc(JSON.stringify(repo))},${esc(JSON.stringify(bestQ))})">⬇ Download</button><button class="btn teal" onclick="runModel(${esc(JSON.stringify(repo))},${esc(JSON.stringify(bestQ))})">⚡ Run</button></div></div>`;
+    }).join('');
+  } catch (e) { box.innerHTML = '<div class="item-s">Search error: ' + esc(e.message) + '</div>'; }
+}
+async function downloadModel(repo, quant) {
+  setLog(`Downloading ${repo}:${quant} safely...`);
+  try { const r = await callTool('lk_models_download', { repo_id: repo, quant }); setLog(JSON.stringify(r, null, 2)); refreshAll(); }
+  catch (e) { setLog('Download failed: ' + e.message); }
+}
+async function runModel(repo, quant) {
+  setLog(`Safe GPU Swap -> loading ${repo} (${quant || 'auto'})...`);
+  try { const r = await callTool('lk_models_run', { model: repo, quant }); setLog(JSON.stringify(r, null, 2)); refreshAll(); }
+  catch (e) { setLog('Load failed: ' + e.message); }
+}
+async function evictGpu() {
+  setLog('Evicting all local LLM servers from GPU...');
+  try { const r = await callTool('lk_evict_gpu', {}); setLog(JSON.stringify(r, null, 2)); refreshAll(); }
+  catch (e) { setLog('Evict failed: ' + e.message); }
+}
+async function loadBenchmark() {
+  const box = document.getElementById('benchBox');
+  box.innerHTML = '<div class="item-s">Running 5-modality hardware benchmark...</div>';
+  try {
+    const d = await callTool('lk_compute_benchmark', {});
+    const mods = d.modalities || [];
+    box.innerHTML = `<div class="item"><div class="item-l"><div class="item-t">${esc(d.headline || '')}</div><div class="item-s">${esc(d.subline || '')}</div></div><span class="badge ${d.verdict==='cloud_recommended'?'amber':'green'}">${esc(d.verdict)}</span></div>` +
+      mods.map(m => `<div class="item"><div class="item-l"><div class="item-t">${esc(m.label)} · ${esc(m.model)}</div><div class="item-s">Local: ${esc(m.eta_local)} · Cloud: ${esc(m.eta_cloud)}</div></div><span class="badge ${m.status==='runnable'?'green':(m.status==='safe_swap'?'cyan':'amber')}">${esc(m.status)}</span></div>`).join('');
+  } catch (e) { box.innerHTML = '<div class="item-s">Benchmark error: ' + esc(e.message) + '</div>'; }
+}
+(async () => {
+  try { await rpc('ui/initialize', { appInfo: { name: 'LocalKoder Model Studio', version: '2.0.0' }, protocolVersion: '2026-01-26' }); } catch {}
+  refreshAll();
+})();
+</script>
+</body>
+</html>

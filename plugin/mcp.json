@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "localmediagen": {
+      "command": "lk",
+      "args": ["mcp", "serve"]
+    }
+  }
+}

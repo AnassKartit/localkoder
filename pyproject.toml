@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "localkoder"
+version = "0.6.0"
+description = "Lightweight (39.5 MB RSS) local coding harness, Safe GPU Swap orchestrator, and locked-down home GPU gateway (lk serve / lk connect) with SQLite FTS5 RAG, AST mapping, git-worktree isolation, and MCP server."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Anass Kartit" }]
+keywords = [
+    "localkoder",
+    "lk",
+    "ai-agent",
+    "coding-agent",
+    "local-ai",
+    "mcp",
+    "mcp-server",
+    "mcp-apps",
+    "rag",
+    "blender",
+    "wordpress",
+    "apple-silicon",
+    "llama.cpp",
+    "mlx",
+    "qwen4",
+    "gemma4",
+    "modal",
+    "runpod",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "rich>=13.0",
+    "prompt_toolkit>=3.0",
+    "huggingface-hub>=0.20",
+    "ddgs>=7.0",
+    "pillow>=10.0",
+    "textual>=0.58",
+    "arabic-reshaper>=3.0.0",
+    "python-bidi>=0.6.0",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "pywebview>=5.3",
+]
+dev = [
+    "pytest>=8.0",
+    "build>=1.2",
+    "twine>=5.0",
+    "pyinstaller>=6.10",
+]
+voice = [
+    "kokoro-onnx>=0.4",
+]
+
+[project.scripts]
+lk = "localcoder.cli:main"
+localkoder = "localcoder.cli:main"
+localkoder-app = "localcoder.desktop_app:app_main"
+lc = "localcoder.cli:main"
+localcoder = "localcoder.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/localcoder"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"plugin" = "localcoder/plugin"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/localcoder/**/*.py",
+    "plugin/**/*",
+    "tests/**/*.py",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE",
+    "pyproject.toml",
+    "install.sh",
+]
+exclude = [
+    ".venv*",
+    "dist/",
+    "build/",
+    "voices/",
+    "*.png",
+    "*.jpg",
+    "*.wav",
+    "*.mp3",
+    "*.mp4",
+    "*.gguf",
+    "*.onnx",
+    "*.log",
+    "node_modules/",
+]
+
+[project.urls]
+Homepage = "https://github.com/AnassKartit/localkoder"
+Repository = "https://github.com/AnassKartit/localkoder"
+Issues = "https://github.com/AnassKartit/localkoder/issues"
+Security = "https://github.com/AnassKartit/localkoder/blob/main/SECURITY.md"

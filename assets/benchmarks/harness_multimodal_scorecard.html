@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LocalKoder v0.6 — MacBook Pro M4 Pro 24 GB Benchmark</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #ffffff;
+    color: #1f2328;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .canvas {
+    width: 1080px;
+    margin: 0 auto;
+    padding: 44px 48px 38px;
+    background: #ffffff;
+  }
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+  .doc-eyebrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1a73e8;
+    margin-bottom: 6px;
+  }
+  .doc-title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    color: #111827;
+    line-height: 1.16;
+  }
+  .hw-pill {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #3c4043;
+    background: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    white-space: nowrap;
+  }
+  .hw-pill strong { color: #111827; font-weight: 600; }
+
+  table.dm {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+  table.dm col.c-bench { width: 25.5%; }
+  table.dm col.c-sub   { width: 11.5%; }
+  table.dm col.c-hero  { width: 14.6%; }
+  table.dm col.c-comp  { width: 12.1%; }
+
+  table.dm thead th {
+    vertical-align: top;
+    text-align: left;
+    padding: 18px 14px 16px;
+    border-bottom: 1px solid #dadce0;
+    font-weight: 500;
+    color: #202124;
+  }
+  table.dm thead th.th-bench {
+    padding-left: 0;
+    vertical-align: bottom;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5f6368;
+  }
+  table.dm thead th.th-sub { vertical-align: bottom; }
+
+  .col-name {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #181a1f;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+  .col-meta {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 1.25;
+  }
+
+  /* Signature soft-blue winner column */
+  table.dm thead th.hero {
+    background: #edf4ff;
+    border-top: 1.5px solid #a8c7fa;
+    border-left: 1.5px solid #a8c7fa;
+    border-right: 1.5px solid #a8c7fa;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom: 1px solid #d2e3fc;
+  }
+  table.dm thead th.hero .col-name { color: #0b3c8a; }
+  table.dm tbody td.hero {
+    background: #edf4ff;
+    border-left: 1.5px solid #a8c7fa;
+    border-right: 1.5px solid #a8c7fa;
+  }
+  table.dm tbody tr.last-row td.hero {
+    border-bottom: 1.5px solid #a8c7fa;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+  }
+
+  table.dm tbody td {
+    padding: 16px 14px;
+    vertical-align: middle;
+    color: #1f2328;
+    border-bottom: 1px solid #e8eaed;
+  }
+  table.dm tbody tr.sub-row td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f3f4;
+  }
+  table.dm tbody tr.sub-row td.hero { border-bottom: 1px solid #dce8fc; }
+  table.dm tbody tr.group-end td { border-bottom: 1px solid #dfe3e8; }
+  table.dm tbody tr.group-end td.hero { border-bottom: 1px solid #cde0fc; }
+  table.dm tbody tr.last-row td { border-bottom: 1px solid #dadce0; }
+  table.dm tbody tr.last-row td.hero { border-bottom: 1.5px solid #a8c7fa; }
+
+  td.td-bench {
+    padding-left: 0 !important;
+    padding-right: 10px !important;
+    vertical-align: middle !important;
+  }
+  .b-cat {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+  .b-name {
+    font-size: 16.5px;
+    font-weight: 500;
+    color: #111827;
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+  }
+
+  td.td-sub {
+    text-align: right;
+    padding-right: 16px !important;
+    padding-left: 4px !important;
+    font-size: 12.5px;
+    color: #6b7280;
+    line-height: 1.25;
+  }
+
+  .v {
+    font-size: 18.5px;
+    font-weight: 400;
+    color: #202124;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .v.win { font-weight: 700; color: #0f172a; }
+  .v.ok  { font-weight: 700; color: #0b3c8a; }
+  .v.bad { font-size: 15px; font-weight: 500; color: #b3261e; }
+  .v.dim { font-size: 14px; font-weight: 400; color: #9aa0a6; }
+  .v.dash { font-size: 18px; color: #d1d5db; }
+
+  .sub-v {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #5f6368;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .foot {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #e8eaed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #6b7280;
+  }
+  .foot strong { color: #374151; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="canvas" id="card">
+  <div class="doc-head">
+    <div>
+      <div class="doc-eyebrow">Empirical Benchmark · Single 24 GB Laptop · $0 Cloud</div>
+      <div class="doc-title">Local AI Harnesses on MacBook Pro M4 Pro</div>
+    </div>
+    <div class="hw-pill"><strong>24 GB M4 Pro</strong> · Qwen4-35B-A3B · 0 panics</div>
+  </div>
+
+  <table class="dm">
+    <colgroup>
+      <col class="c-bench" />
+      <col class="c-sub" />
+      <col class="c-hero" />
+      <col class="c-comp" />
+      <col class="c-comp" />
+      <col class="c-comp" />
+      <col class="c-comp" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="th-bench">Benchmark</th>
+        <th class="th-sub"></th>
+        <th class="hero">
+          <div class="col-name">LocalKoder</div>
+          <div class="col-meta">v0.6 · Python</div>
+        </th>
+        <th>
+          <div class="col-name">Pi</div>
+          <div class="col-meta">0.75.5 · Node</div>
+        </th>
+        <th>
+          <div class="col-name">Pi-Rust</div>
+          <div class="col-meta">0.1.23 · Rust</div>
+        </th>
+        <th>
+          <div class="col-name">Qwen Code</div>
+          <div class="col-meta">0.29.7 · Node</div>
+        </th>
+        <th>
+          <div class="col-name">OpenCode</div>
+          <div class="col-meta">2.0.32</div>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 1. Footprint -->
+      <tr class="sub-row">
+        <td class="td-bench" rowspan="2">
+          <div class="b-cat">System footprint</div>
+          <div class="b-name">Idle RAM &amp; CPU</div>
+        </td>
+        <td class="td-sub">Idle RAM</td>
+        <td class="hero"><div class="v win">39.5 MB</div></td>
+        <td><div class="v">275 MB</div></td>
+        <td><div class="v win">29.2 MB</div></td>
+        <td><div class="v">322 MB</div></td>
+        <td><div class="v">217 MB</div></td>
+      </tr>
+      <tr class="group-end">
+        <td class="td-sub">Idle CPU</td>
+        <td class="hero"><div class="v win">0.0%</div></td>
+        <td><div class="v win">0.0%</div></td>
+        <td><div class="v win">0.0%</div></td>
+        <td><div class="v">0.65%</div></td>
+        <td><div class="v">0.38%</div></td>
+      </tr>
+
+      <!-- 2. Native GPU Awareness & Swap -->
+      <tr class="group-end">
+        <td class="td-bench">
+          <div class="b-cat">Hardware &amp; VRAM safety</div>
+          <div class="b-name">Native GPU Probe + Swap</div>
+        </td>
+        <td class="td-sub">3-part test</td>
+        <td class="hero">
+          <div class="v win">3 / 3</div>
+          <div class="sub-v">65.4s swap</div>
+        </td>
+        <td><div class="v dim">no GPU</div></td>
+        <td><div class="v dim">no GPU</div></td>
+        <td><div class="v dim">no GPU</div></td>
+        <td><div class="v dim">no GPU</div></td>
+      </tr>
+
+      <!-- 3. Context Bloat -->
+      <tr class="sub-row">
+        <td class="td-bench" rowspan="2">
+          <div class="b-cat">Context efficiency</div>
+          <div class="b-name">Turn-1 Prompt</div>
+        </td>
+        <td class="td-sub">16K tokens</td>
+        <td class="hero"><div class="v win">1,365</div></td>
+        <td><div class="v">1,586</div></td>
+        <td><div class="v">2,472</div></td>
+        <td><div class="v bad">16.8K</div></td>
+        <td><div class="v bad">21.6K</div></td>
+      </tr>
+      <tr class="group-end">
+        <td class="td-sub">32K prefill</td>
+        <td class="hero"><div class="v win">15.6s</div></td>
+        <td><div class="v">24.5s</div></td>
+        <td><div class="v">23.7s</div></td>
+        <td><div class="v bad">206s</div></td>
+        <td><div class="v bad">~305s</div></td>
+      </tr>
+
+      <!-- 4. Coding -->
+      <tr class="sub-row">
+        <td class="td-bench" rowspan="2">
+          <div class="b-cat">Agentic coding</div>
+          <div class="b-name">TTLCache + Pytest</div>
+        </td>
+        <td class="td-sub">16K ctx</td>
+        <td class="hero"><div class="v win">78.8s</div></td>
+        <td><div class="v win">62.0s</div></td>
+        <td><div class="v">215s</div></td>
+        <td><div class="v bad">HTTP 400</div></td>
+        <td><div class="v bad">HTTP 400</div></td>
+      </tr>
+      <tr class="group-end">
+        <td class="td-sub">32K ctx</td>
+        <td class="hero"><div class="v">111s</div></td>
+        <td><div class="v">89.6s</div></td>
+        <td><div class="v win">70.7s</div></td>
+        <td><div class="v">391s</div></td>
+        <td><div class="v bad">timeout</div></td>
+      </tr>
+
+      <!-- 5. 5-Modality Switching -->
+      <tr class="group-end">
+        <td class="td-bench">
+          <div class="b-cat">Multi-modal GPU switching</div>
+          <div class="b-name">5-Modality Game Studio</div>
+        </td>
+        <td class="td-sub">5 modalities</td>
+        <td class="hero">
+          <div class="v win">5 / 5</div>
+          <div class="sub-v">93.8G wiped</div>
+        </td>
+        <td><div class="v dim">0 / 5</div></td>
+        <td><div class="v dim">0 / 5</div></td>
+        <td><div class="v dim">0 / 5</div></td>
+        <td><div class="v dim">0 / 5</div></td>
+      </tr>
+
+      <!-- 6. 3D Blender -->
+      <tr class="group-end">
+        <td class="td-bench">
+          <div class="b-cat">3D tool orchestration</div>
+          <div class="b-name">Live Blender 5.3 MCP</div>
+        </td>
+        <td class="td-sub">16K ctx</td>
+        <td class="hero">
+          <div class="v win">PASS</div>
+          <div class="sub-v">238s</div>
+        </td>
+        <td><div class="v bad">timeout</div></td>
+        <td><div class="v dim">no MCP</div></td>
+        <td><div class="v bad">ctx fail</div></td>
+        <td><div class="v bad">HTTP 400</div></td>
+      </tr>
+
+      <!-- 7. Realtime Voice -->
+      <tr class="group-end">
+        <td class="td-bench">
+          <div class="b-cat">Local telephony &amp; voice</div>
+          <div class="b-name">Realtime Voice ($0/min)</div>
+        </td>
+        <td class="td-sub">LLM / PCM</td>
+        <td class="hero">
+          <div class="v win">2.1s</div>
+          <div class="sub-v">24 kHz PCM</div>
+        </td>
+        <td><div class="v dim">no voice</div></td>
+        <td><div class="v dim">no voice</div></td>
+        <td><div class="v dim">no voice</div></td>
+        <td><div class="v dim">no voice</div></td>
+      </tr>
+
+      <!-- 8. Studio Pro -->
+      <tr class="last-row">
+        <td class="td-bench">
+          <div class="b-cat">Local intelligence &amp; RAG</div>
+          <div class="b-name">Eval &amp; FTS5 RAG Query</div>
+        </td>
+        <td class="td-sub">Eval / RAG</td>
+        <td class="hero">
+          <div class="v win">85.3 · 9.5ms</div>
+        </td>
+        <td><div class="v dash">—</div></td>
+        <td><div class="v dash">—</div></td>
+        <td><div class="v dash">—</div></td>
+        <td><div class="v dash">—</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    <span><strong>MacBook Pro M4 Pro 24 GB</strong> · macOS 26.5 · stock Metal cap (17.8 GB) · Raw JSON: <code>benchmarks/macbook_m4_pro_24gb.json</code></span>
+    <span>github.com/AnassKartit/localkoder</span>
+  </div>
+</div>
+</body>
+</html>

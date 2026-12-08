@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LocalKoder v0.6 — First GPU-Aware Multi-Modality Coding Harness (Public Benchmarks)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f8fafc; color: #181a1f;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 40px 24px 72px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;
+    border-bottom: 1px solid #e2e8f0; padding-bottom: 24px; margin-bottom: 28px;
+  }
+  .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #1a73e8; margin-bottom: 6px; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; }
+  .sub { color: #475569; font-size: 14.5px; max-width: 760px; margin-top: 6px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; transition: all .15s;
+  }
+  .btn:hover { border-color: #1a73e8; color: #1a73e8; }
+  .btn.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+  .btn.primary:hover { background: #1557b0; color: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 30px; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; font-weight: 600; }
+  .kpi .val { font-size: 22px; font-weight: 700; color: #0f172a; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .meta { font-size: 12px; color: #137333; margin-top: 2px; font-weight: 500; }
+  .section { margin-bottom: 36px; }
+  .section h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,.04); }
+  .card img { display: block; width: 100%; height: auto; }
+  .proof-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; padding: 20px; }
+  .proof-grid img { border-radius: 12px; border: 1px solid #e2e8f0; }
+  .proof-meta { font-size: 13.5px; color: #334155; display: flex; flex-direction: column; gap: 10px; }
+  .proof-meta code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: #0f172a; }
+  .repro {
+    background: #0f172a; color: #e2e8f0; border-radius: 14px; padding: 20px 22px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.65; overflow-x: auto;
+  }
+  .repro .c { color: #94a3b8; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #e2e8f0; font-size: 12.5px; color: #64748b; }
+  @media (max-width: 820px) { .proof-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Public Reproducible Benchmark Suite · First on GitHub · $0 Cloud</div>
+      <h1>LocalKoder v0.6 — Global Benchmark Results</h1>
+      <p class="sub">Measured live on a stock Apple MacBook Pro M4 Pro (24 GiB unified memory, macOS 26.5, <code>iogpu.wired_limit_mb=0</code>) — proving LocalKoder v0.6 is the first GPU-aware, native multi-modality AI coding harness on GitHub.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="macbook_m4_pro_24gb.json" download>Download Raw JSON</a>
+      <a class="btn" href="RESULTS.md">Full Markdown Report</a>
+      <a class="btn" href="reproduce_footprint_bench.py">Reproduction Script</a>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Live Idle Server RAM / CPU</div><div class="val">39.5 MB · 0.00%</div><div class="meta">3.8–20.5× lighter than Claude/OpenCode/Codex/Pi/Qwen/Copilot</div></div>
+    <div class="kpi"><div class="lbl">Native GPU-Aware Proof</div><div class="val">3 / 3 PASS</div><div class="meta">Pi / Pi-Rust / Qwen / OpenCode: 0 / 3 FAIL</div></div>
+    <div class="kpi"><div class="lbl">32K Turn-1 Prefill Speed</div><div class="val">15.6s · 1,225 tok</div><div class="meta">1.5–19.5× faster Turn-1 across all 5 harnesses</div></div>
+    <div class="kpi"><div class="lbl">Live Safe GPU Swap Cycle</div><div class="val">65.4s · 0 Panics</div><div class="meta">1.6s ↓ (4.6G) → 49.8s FLUX.2 → 11.8s ↑</div></div>
+    <div class="kpi"><div class="lbl">Local Realtime Voice</div><div class="val">2.1s LLM · $0.00</div><div class="meta">6.37s PCM24k audio + tool call + 3.2s SMS</div></div>
+  </div>
+
+  <div class="section">
+    <h2>1. GitHub Ecosystem Proof — 8 Native Pillars &amp; Live 8-CLI Footprint</h2>
+    <div class="card">
+      <img src="../assets/benchmarks/github_ecosystem_proof.png" alt="GitHub Ecosystem Proof — First GPU-Aware Native Multi-Modality Coding Harness" />
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. Live MacBook Pro M4 Pro 5-Harness Empirical Scorecard (16K, 32K, Native Swap, Voice, Studio Pro)</h2>
+    <div class="card">
+      <img src="../assets/benchmarks/harness_multimodal_scorecard.png" alt="LocalKoder vs Pi, Pi-Rust, Qwen Code, OpenCode Benchmark Scorecard" />
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Live Safe GPU Swap Visual Proof (Generated During Benchmark Run)</h2>
+    <div class="card">
+      <div class="proof-grid">
+        <img src="../assets/benchmarks/live_swap_proof_hero.png" alt="Real 768x512 FLUX.2 Klein 4B PNG generated locally via Safe GPU Swap" />
+        <div class="proof-meta">
+          <strong>Unedited Local FLUX.2 Klein 4B Output (<code>768×512 · 346 KB</code>)</strong>
+          <p>Generated live on a 24 GB MacBook Pro M4 Pro while <code>Qwen4-35B-A3B UD-Q2_K_XL</code> was loaded at <code>18.0 GiB</code> wired RAM:</p>
+          <p>1. Unload Qwen4: <code>1.6 s</code> (wired dropped <code>18.0 → 4.62 GiB</code>)<br/>
+             2. FLUX.2 Klein 4B MLX: <code>49.8 s</code> (peak wired <code>8.1 GB</code> — <code>9.7 GB</code> under Metal cap)<br/>
+             3. Isolated cache auto-wipe: <code>4.3 GB</code> reclaimed (<code>0.0 GB</code> left)<br/>
+             4. Reload Qwen4 + build HTML: <code>11.8 s</code> reload + <code>52.2 s</code> HTML (<strong>0 kernel panics</strong>)</p>
+          <p>Every other tested harness (<code>Pi</code>, <code>Pi-Rust</code>, <code>Qwen Code</code>, <code>OpenCode</code>) scored <strong>0 / 3</strong> on the identical prompt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. Qwen4-35B-A3B Quantization &amp; Runtime Showdown (24 GB Apple Silicon)</h2>
+    <div class="card">
+      <img src="../assets/benchmarks/qwen4_quant_scorecard.png" alt="Qwen4-35B-A3B Quantization and Runtime Benchmark Scorecard" />
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>5. Reproduce on Your Own Machine in 60 Seconds</h2>
+    <pre class="repro"><span class="c"># Install LocalKoder v0.6</span>
+pip install localkoder
+
+<span class="c"># Clone &amp; run the live 8-harness Memory / CPU / Startup / GPU-awareness benchmark</span>
+git clone https://github.com/AnassKartit/localkoder.git
+cd localkoder
+python3 benchmarks/reproduce_footprint_bench.py
+
+<span class="c"># Inspect verbatim JSON results</span>
+cat benchmarks/live_footprint_results.json</pre>
+  </div>
+
+  <footer>
+    All numbers are verbatim empirical logs from <code>benchmarks/macbook_m4_pro_24gb.json</code>, <code>benchmarks/live_footprint_results.json</code>, and <code>benchmarks/live_macbook_suite_results.json</code>. Apache-2.0 License.
+  </footer>
+</div>
+</body>
+</html>

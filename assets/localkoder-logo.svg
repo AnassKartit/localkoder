@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="lkBg" cx="28%" cy="22%" r="88%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="48%" stop-color="#0d2547"/>
+      <stop offset="100%" stop-color="#07101f"/>
+    </radialGradient>
+    <radialGradient id="lkGlow" cx="78%" cy="80%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#lkBg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#lkGlow)"/>
+  <rect x="5" y="5" width="118" height="118" rx="27" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M36 29h14v70H36z" fill="#f8fafc"/>
+  <path d="M50 64L78 29h17L65 66z" fill="#7dd3fc"/>
+  <path d="M55 61h12l29 38H79z" fill="#34d399"/>
+  <path d="M90 57l6 7-6 7-6-7z" fill="#fbbf24"/>
+</svg>

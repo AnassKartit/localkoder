@@ -1,0 +1,7 @@
+# LocalMediaGen GPU Orchestration Rules
+
+1. **Always check live GPU headroom first**: Call `lk_gpu_status` or `lk_check_fit` before generating heavy local images or videos on 16–32 GB Macs.
+2. **Never overlap two heavy local GPU models**: When a local LLM (`llama-server` / Ollama) is occupying Metal GPU RAM, use `lk_generate_media` with `safe_swap: true` (auto-evict LLM → run media batch → auto-wipe cache → auto-reload LLM), or delegate to Remote GPU when `swap_gib >= 1.5` or model `peak_gb > gpu_budget_gb`.
+3. **One swap per project (Placeholder-First + Single-Swap Batch)**: When building a landing page, deck, or game with multiple images/audio/video assets, write the code/HTML with relative `media/...` placeholders FIRST while the LLM is hot, then issue ONE `lk_generate_media(style_prefix=..., items=[...])` call (chaining generated hero PNG -> LTX-2.5 I2VA video via `source_image` inside the SAME batch!).
+4. **Show calibrated on-device ETAs & respect user defaults**: Unless the user's policy is `yolo` / `auto_smart`, call `lk_check_fit` and show the calibrated per-task ETAs (e.g. Klein 4B Q4 ~1m 35s, Klein 9B Q4 ~2m 55s, LTX-2.5 22B I2V Q4 ~2m 20s, Remote ~12s) so the user can choose or save their per-task defaults via `lk_set_media_defaults`.
+5. **Real AI motion vs ffmpeg**: For "make it move" / Image-to-Video animation, ALWAYS use `lk_generate_media(kind="video", source_image="<path>")` (LTX-2.5 22B I2VA or Remote Wan 2.2 / LTX-2.3), never a static ffmpeg pan/zoom unless explicitly requested.
