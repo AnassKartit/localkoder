@@ -93,7 +93,8 @@ class DynamicPortAndDesktopTests(unittest.TestCase):
             "bandwidth_gbps": 273.0,
         }
         with patch.object(cat_mod, "get_hardware_profile", return_value=fake_m4), \
-             patch("localcoder.engine.hardware.get_hardware_profile", return_value=fake_m4):
+             patch("localcoder.engine.hardware.get_hardware_profile", return_value=fake_m4), \
+             patch("localcoder.engine.realtime_voice.get_hardware_profile", return_value=fake_m4):
             lb = get_compatibility_leaderboard(use_case="all", budget_gb=17.8, limit=10)
             top = lb["rows"][0]
             self.assertEqual(top["repo_id"], "unsloth/Qwen4-35B-A3B-GGUF")
