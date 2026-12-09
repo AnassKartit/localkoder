@@ -12,7 +12,7 @@
 
 ## 1. Live 8-Harness Footprint & Capability Matrix
 
-![GitHub Ecosystem Proof — First GPU-Aware Native Multi-Modality Coding Harness](../assets/benchmarks/github_ecosystem_proof.png)
+![Ecosystem Comparison — GPU-Aware Native Multi-Modality Coding Harness](../assets/benchmarks/github_ecosystem_proof.png)
 
 ### Live 8-Harness Memory, CPU & Startup Footprint (`reproduce_footprint_bench.py`)
 
