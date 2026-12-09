@@ -81,29 +81,41 @@ class DynamicPortAndDesktopTests(unittest.TestCase):
         self.assertIn("#0ea5e9", WEBCHAT_HTML)
 
     def test_qwen4_ud_q2_k_xl_is_ranked_number_one_matching_24gb_benchmark(self) -> None:
+        from unittest.mock import patch
+        import localcoder.engine.catalog as cat_mod
         from localcoder.engine.catalog import get_compatibility_leaderboard, list_picker_entries, pick_best_quant
-        lb = get_compatibility_leaderboard(use_case="all", budget_gb=17.8, limit=10)
-        top = lb["rows"][0]
-        self.assertEqual(top["repo_id"], "unsloth/Qwen4-35B-A3B-GGUF")
-        self.assertEqual(top["quant"], "UD-Q2_K_XL")
-        self.assertEqual(top["verdict"], "ok")
-        self.assertGreaterEqual(top["score_4d"], 95)
 
-        ranked_rt = rank_realtime_models()
-        self.assertIn("Qwen4-35B-A3B", ranked_rt[0]["label"])
+        fake_m4 = {
+            "chip": "Apple M4 Pro",
+            "total_ram_gb": 24.0,
+            "gpu_budget_gb": 17.8,
+            "gpu_kind": "metal",
+            "bandwidth_gbps": 273.0,
+        }
+        with patch.object(cat_mod, "get_hardware_profile", return_value=fake_m4), \
+             patch("localcoder.engine.hardware.get_hardware_profile", return_value=fake_m4):
+            lb = get_compatibility_leaderboard(use_case="all", budget_gb=17.8, limit=10)
+            top = lb["rows"][0]
+            self.assertEqual(top["repo_id"], "unsloth/Qwen4-35B-A3B-GGUF")
+            self.assertEqual(top["quant"], "UD-Q2_K_XL")
+            self.assertEqual(top["verdict"], "ok")
+            self.assertGreaterEqual(top["score_4d"], 95)
 
-        # pick_best_quant must choose benchmark winner UD-Q2_K_XL over tighter UD-Q3_K_XL
-        sample_rows = [
-            {"quant": "UD-Q2_K_XL", "verdict": "ok", "score_4d": 95, "quality": 95, "size_gb": 25.8, "benchmark_rank": 1},
-            {"quant": "UD-IQ3_XXS", "verdict": "ok", "score_4d": 90, "quality": 91, "size_gb": 26.8, "benchmark_rank": 2},
-            {"quant": "UD-Q3_K_XL", "verdict": "mmap", "score_4d": 80, "quality": 82, "size_gb": 28.8, "benchmark_rank": 3},
-        ]
-        self.assertEqual(pick_best_quant(sample_rows)["quant"], "UD-Q2_K_XL")
+            ranked_rt = rank_realtime_models()
+            self.assertIn("Qwen4-35B-A3B", ranked_rt[0]["label"])
 
-        entries = list_picker_entries(include_live=False, budget_gb=17.8)
-        pre = [e for e in entries if e.get("tab") == "Pre-Tested"]
-        self.assertEqual(pre[0]["repo_id"], "unsloth/Qwen4-35B-A3B-GGUF")
-        self.assertEqual(pre[0]["quant"], "UD-Q2_K_XL")
+            # pick_best_quant must choose benchmark winner UD-Q2_K_XL over tighter UD-Q3_K_XL
+            sample_rows = [
+                {"quant": "UD-Q2_K_XL", "verdict": "ok", "score_4d": 95, "quality": 95, "size_gb": 25.8, "benchmark_rank": 1},
+                {"quant": "UD-IQ3_XXS", "verdict": "ok", "score_4d": 90, "quality": 91, "size_gb": 26.8, "benchmark_rank": 2},
+                {"quant": "UD-Q3_K_XL", "verdict": "mmap", "score_4d": 80, "quality": 82, "size_gb": 28.8, "benchmark_rank": 3},
+            ]
+            self.assertEqual(pick_best_quant(sample_rows)["quant"], "UD-Q2_K_XL")
+
+            entries = list_picker_entries(include_live=False, budget_gb=17.8)
+            pre = [e for e in entries if e.get("tab") == "Pre-Tested"]
+            self.assertEqual(pre[0]["repo_id"], "unsloth/Qwen4-35B-A3B-GGUF")
+            self.assertEqual(pre[0]["quant"], "UD-Q2_K_XL")
 
 
 class DualRealtimeVoiceAndWebEndpointTests(unittest.TestCase):
