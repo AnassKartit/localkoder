@@ -8,6 +8,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
+[![macOS App](https://img.shields.io/badge/macOS%20App-Download%20.dmg-10b981.svg)](https://github.com/AnassKartit/localkoder/releases/latest)
 [![Server RSS](https://img.shields.io/badge/Server%20RSS-39.5%20MB%20%C2%B7%200%25%20CPU-38bdf8.svg)](#benchmarks-24-gb-macbook-pro-m4-pro)
 
 <br />
