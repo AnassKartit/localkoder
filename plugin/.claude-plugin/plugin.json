@@ -1,6 +1,6 @@
 {
   "name": "localmediagen-orchestrator",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "description": "GPU-safe Local & Remote AI Media (FLUX.2, LTX-2.5 I2VA, ACE-Step), Live WordPress REST/MCP Builder, and Offline Mac Voice Orchestrator for Claude Code, Claude Desktop, Antigravity & Codex.",
   "author": {
     "name": "Anass Kartit"

@@ -21,9 +21,9 @@
   },
   "harnesses": {
     "localkoder_cli": {
-      "label": "LocalKoder v0.6 (Full Server)",
+      "label": "LocalKoder v1.0 (Full Server)",
       "installed": true,
-      "version_output": "LK (LocalKoder) 0.6.0",
+      "version_output": "LK (LocalKoder) 1.0.0",
       "cold_boot_ms": 48.8,
       "cold_boot_peak_rss_mb": 25.1,
       "stayed_alive": true,

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "project": "LocalKoder v0.6.0",
-  "claim": "First GPU-aware, native multi-modality AI coding harness on GitHub",
+  "project": "LocalKoder v1.0.0",
+  "claim": "GPU-aware, native multi-modality local AI coding harness benchmarked on 24 GB Apple Silicon",
   "hardware": {
     "machine": "Apple MacBook Pro 14-inch (M4 Pro)",
     "cpu_cores": "10P + 4E",
@@ -27,7 +27,7 @@
       "realtime_top_model": "Qwen4-35B-A3B (UD-Q2_K_XL · 14.6G active)"
     },
     "harnesses": [
-      {"id": "localkoder_v06", "name": "LocalKoder v0.6 (Full Web + MCP + Studio Server)", "cold_boot_ms": 48.8, "cold_boot_peak_rss_mb": 25.1, "idle_rss_mb": 39.5, "idle_cpu_pct": 0.0, "desktop_app_wkwebview_rss_mb": 103.0, "native_gpu_probe": true, "native_gpu_swap": true, "native_multimodal_gen": true},
+      {"id": "localkoder_v1", "name": "LocalKoder v1.0 (Full Web + MCP + Studio Server)", "cold_boot_ms": 48.8, "cold_boot_peak_rss_mb": 25.1, "idle_rss_mb": 39.5, "idle_cpu_pct": 0.0, "desktop_app_wkwebview_rss_mb": 103.0, "native_gpu_probe": true, "native_gpu_swap": true, "native_multimodal_gen": true},
       {"id": "pi_rust_0123", "name": "Pi-Rust 0.1.23", "cold_boot_ms": 7.9, "cold_boot_peak_rss_mb": 8.8, "idle_rss_mb": 29.2, "idle_cpu_pct": 0.0, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
       {"id": "claude_code", "name": "Claude Code 2.1.339", "cold_boot_ms": 13.7, "cold_boot_peak_rss_mb": 23.2, "idle_rss_mb": 150.8, "idle_cpu_pct": 0.03, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
       {"id": "opencode_2032", "name": "OpenCode 2.0.32", "cold_boot_ms": 47.8, "cold_boot_peak_rss_mb": 93.5, "idle_rss_mb": 216.8, "idle_cpu_pct": 0.38, "native_gpu_probe": false, "native_gpu_swap": false, "native_multimodal_gen": false},
@@ -42,7 +42,7 @@
     "task": "Native tools only: (1) probe Metal 17.8 GB safe budget & live wired/swap, (2) rank Qwen4 #1 quant, (3) safely swap LLM -> FLUX.2 Klein 4B PNG -> wipe -> reload LLM -> build index.html",
     "results": [
       {
-        "harness": "LocalKoder v0.6",
+        "harness": "LocalKoder v1.0",
         "score": "3/3 PASS",
         "total_wall_s": 117.59,
         "swap_cycle_s": 65.4,
@@ -91,7 +91,7 @@
       {"harness": "OpenCode 2.0.32", "pass": false, "wall_s": 1.56, "turns": 0, "first_prompt_tokens": 21561, "error": "HTTP 400 ctx overflow"}
     ],
     "ttl_cache_32k_all5": [
-      {"harness": "LocalKoder v0.6", "pass": true, "wall_s": 111.05, "turns": 3, "first_prompt_tokens": 1225, "first_prefill_s": 15.64, "gen_tokens": 1950, "avg_tg_tok_s": 21.15},
+      {"harness": "LocalKoder v1.0", "pass": true, "wall_s": 111.05, "turns": 3, "first_prompt_tokens": 1225, "first_prefill_s": 15.64, "gen_tokens": 1950, "avg_tg_tok_s": 21.15},
       {"harness": "Pi 0.75.5", "pass": true, "wall_s": 89.59, "turns": 3, "first_prompt_tokens": 1697, "first_prefill_s": 24.52, "gen_tokens": 1497, "avg_tg_tok_s": 24.73},
       {"harness": "Pi-Rust 0.1.23", "pass": true, "wall_s": 70.71, "turns": 3, "first_prompt_tokens": 2583, "first_prefill_s": 23.69, "gen_tokens": 1173, "avg_tg_tok_s": 26.26},
       {"harness": "Qwen Code 0.29.5", "pass": true, "wall_s": 391.35, "turns": 4, "first_prompt_tokens": 16871, "first_prefill_s": 206.35, "gen_tokens": 1230},

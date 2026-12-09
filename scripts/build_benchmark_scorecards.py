@@ -217,7 +217,7 @@ HARNESS_HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>LocalKoder v0.6 — MacBook Pro M4 Pro 24 GB Benchmark</title>
+<title>LocalKoder v1.0 — MacBook Pro M4 Pro 24 GB Benchmark</title>
 <style>{COMMON_CSS}</style>
 </head>
 <body>
@@ -246,7 +246,7 @@ HARNESS_HTML = f"""<!DOCTYPE html>
         <th class="th-sub"></th>
         <th class="hero">
           <div class="col-name">LocalKoder</div>
-          <div class="col-meta">v0.6 · Python</div>
+          <div class="col-meta">v1.0 · Python</div>
         </th>
         <th>
           <div class="col-name">Pi</div>
@@ -433,7 +433,7 @@ ECOSYSTEM_HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>GitHub Ecosystem Proof — First GPU-Aware Multi-Modal Harness</title>
+<title>Ecosystem Comparison — GPU-Aware Multi-Modal Coding Harness</title>
 <style>{COMMON_CSS}
   table.dm col.c-bench {{ width: 28.0%; }}
   table.dm col.c-hero  {{ width: 15.0%; }}
@@ -447,7 +447,7 @@ ECOSYSTEM_HTML = f"""<!DOCTYPE html>
   <div class="doc-head">
     <div>
       <div class="doc-eyebrow">GitHub Open-Source Ecosystem · 2026</div>
-      <div class="doc-title">First GPU-Aware Multi-Modal Coding Harness</div>
+      <div class="doc-title">GPU-Aware Multi-Modal Coding Harness Comparison</div>
     </div>
     <div class="hw-pill"><strong>8 CLIs Benchmarked Live</strong> · M4 Pro 24 GB</div>
   </div>
@@ -467,7 +467,7 @@ ECOSYSTEM_HTML = f"""<!DOCTYPE html>
         <th class="th-bench">Native Capability</th>
         <th class="hero">
           <div class="col-name">LocalKoder</div>
-          <div class="col-meta">v0.6 · OSS</div>
+          <div class="col-meta">v1.0 · OSS</div>
         </th>
         <th>
           <div class="col-name">OpenCode</div>

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "localmediagen-orchestrator",
   "displayName": "LocalKoder: Local AI Models, GPU Swap & Media Studio",
-  "version": "1.5.0",
+  "version": "1.0.0",
   "description": "Search, download, run, evict & swap local LLMs + FLUX.2 images, LTX-2.5 video, Stable Audio 3, Kokoro voice, live WordPress, and Modal/RunPod overflow — with an interactive SEP-1865 Model Studio MCP App.",
   "author": {
     "name": "Anass Kartit",

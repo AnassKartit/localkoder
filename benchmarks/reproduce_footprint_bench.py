@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _resolve_localkoder_cmd() -> list[str]:
-    """Use the local v0.6 checkout/venv if present, else `lk` on PATH."""
+    """Use the local v1.0 checkout/venv if present, else `lk` on PATH."""
     venv_py = ROOT / ".venv-desktop" / "bin" / "python"
     if venv_py.is_file() and (ROOT / "src" / "localcoder").is_dir():
         return [str(venv_py), "-m", "localcoder.cli"]
@@ -247,7 +247,7 @@ def main() -> int:
     lk_cmd = _resolve_localkoder_cmd()
     harnesses: list[tuple[str, str, list[str], list[str], list[str]]] = [
         # (id, display, base_cmd, version_args, idle_args)
-        ("localkoder_cli", "LocalKoder v0.6 (Full Server)", lk_cmd, ["--version"], ["web", "--no-open"]),
+        ("localkoder_cli", "LocalKoder v1.0 (Full Server)", lk_cmd, ["--version"], ["web", "--no-open"]),
         ("pi", "Pi 0.75.5", [shutil.which("pi") or "pi"], ["--version"], ["--no-extensions", "--no-skills"]),
         ("pi_rust", "Pi-Rust 0.1.23", [shutil.which("pi-rust") or "pi-rust"], ["--version"], ["--no-extensions", "--no-skills"]),
         ("qwen_code", "Qwen Code 0.29.7", [shutil.which("qwen") or "qwen"], ["--version"], []),

@@ -1271,7 +1271,7 @@ def remote_generate_media(
         payload["init_image_b64"] = base64.b64encode(init_image_path.read_bytes()).decode("ascii")
 
     target_url = endpoint if endpoint.endswith("/generate") or endpoint.endswith("/generations") or endpoint.endswith("/speech") else f"{endpoint}/v1/media/generate"
-    headers = {"Content-Type": "application/json", "User-Agent": "localkoder/0.6"}
+    headers = {"Content-Type": "application/json", "User-Agent": "localkoder/1.0"}
     if provider == "lk_server":
         from localcoder.engine.remote_host import get_remote_host_headers
         headers.update(get_remote_host_headers())

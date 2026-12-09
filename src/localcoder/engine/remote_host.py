@@ -289,7 +289,7 @@ def _normalize_server_base(url: str) -> str:
 
 
 def _remote_headers(api_key: str, *, cf_id: str = "", cf_secret: str = "") -> dict[str, str]:
-    h = {"User-Agent": "localkoder-client/0.6", "Accept": "application/json"}
+    h = {"User-Agent": "localkoder-client/1.0", "Accept": "application/json"}
     if api_key:
         h["Authorization"] = f"Bearer {api_key}"
     if cf_id and cf_secret:

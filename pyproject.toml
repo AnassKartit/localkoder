@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "localkoder"
-version = "0.6.0"
+version = "1.0.0"
 description = "Lightweight (39.5 MB RSS) local coding harness, Safe GPU Swap orchestrator, and locked-down home GPU gateway (lk serve / lk connect) with SQLite FTS5 RAG, AST mapping, git-worktree isolation, and MCP server."
 readme = "README.md"
 license = { text = "Apache-2.0" }

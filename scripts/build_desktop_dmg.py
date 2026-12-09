@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.6.0"
+VERSION = "1.0.0"
 APP_NAME = "LocalKoder"
 BUNDLE_ID = "dev.localkoder.app"
 BUILD_DIR = ROOT / "build" / "desktop"

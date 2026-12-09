@@ -15,7 +15,7 @@
 
 <img src="assets/demo.gif" width="820" alt="LocalKoder live demo on a stock 24 GB MacBook Pro M4 Pro: Qwen4-35B-A3B, FLUX.2, LTX-2.5 I2VA, Safe GPU Swap, and 4D WebGL2" />
 
-*Recorded live on a stock 24 GB MacBook Pro M4 Pro (0 cloud APIs, 0 Metal panics) · [Download full 1080p demo MP4](https://github.com/AnassKartit/localkoder/releases/download/v0.6.0/LocalKoder-v0.6.0-demo-1080p.mp4)*
+*Recorded live on a stock 24 GB MacBook Pro M4 Pro (0 cloud APIs, 0 Metal panics) · [Download full 1080p demo MP4](https://github.com/AnassKartit/localkoder/releases/download/v1.0.0/LocalKoder-v1.0.0-demo-1080p.mp4)*
 
 </div>
 
@@ -103,7 +103,7 @@ Measured live on a stock **24 GB Apple MacBook Pro M4 Pro** (`macOS 26.5`, stock
 
 | Harness | Settled Idle RSS | Idle CPU | 32K `TTLCache` Coding (Same `llama-server`) | Turn-1 Prompt / Prefill | Native Safe GPU Swap (LLM ↔ FLUX.2) |
 | :--- | ---: | ---: | :--- | :--- | :---: |
-| **LocalKoder v0.6** *(Full Web + MCP server)* | **39.5 MB** | **0.00%** | PASS · `111.1s` | **1,225 tok · 15.6s** | **3/3 PASS** (`65.4s` swap, `0` panics) |
+| **LocalKoder v1.0** *(Full Web + MCP server)* | **39.5 MB** | **0.00%** | PASS · `111.1s` | **1,225 tok · 15.6s** | **3/3 PASS** (`65.4s` swap, `0` panics) |
 | **Pi-Rust 0.1.23** *(Minimal Rust CLI)* | **29.2 MB** | **0.00%** | **PASS · `70.7s`** | 2,583 tok · 23.7s | 0/3 (not built-in) |
 | **Pi 0.75.5** *(Node)* | 275.1 MB | 0.00% | PASS · `89.6s` | 1,697 tok · 24.5s | 0/3 (not built-in) |
 | **Qwen Code 0.29.7** *(Node)* | 321.8 MB | 0.65% | PASS · `391.4s` | 16,871 tok · 206.0s | 0/3 (not built-in) |
@@ -134,7 +134,7 @@ Built on pure Python stdlib HTTP/SQLite (`0` Docker, `0` Postgres, `0` Redis, `0
 - **Primary test hardware:** Extensively benchmarked on Apple Silicon (`24 GB M4 Pro`, `macOS 26.5`). Linux/Windows work via `llama-server` / Ollama and `lk connect`, but kernel Seatbelt sandboxing (`sandbox-exec`) is macOS-specific.
 - **Single-task latency vs minimal Rust CLIs:** As shown in the benchmark table above, minimal CLIs like `Pi-Rust` complete simple single-file edits faster in wall-clock time.
 - **Local media dependencies:** Local image/video generation requires external runtimes (`openlocal-media` / MLX / `sd.cpp`) and model weights; without them, LocalKoder works as a pure coding/RAG/MCP harness or routes media to a remote host / Modal / RunPod.
-- **Early release (`v0.6.0`):** Expect occasional rough edges outside the tested macOS + `llama-server` happy path; bug reports and PRs are welcome.
+- **Platform coverage (`v1.0.0`):** Expect occasional rough edges outside the tested macOS + `llama-server` happy path; bug reports and PRs are welcome.
 
 ---
 

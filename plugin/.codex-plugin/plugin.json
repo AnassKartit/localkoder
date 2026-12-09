@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "localkoder",
-  "version": "1.5.0",
+  "version": "1.0.0",
   "description": "Search, download, run, evict, and GPU-safely swap local AI LLMs (Qwen 4, Gemma 4) & multimodal models (FLUX.2, LTX-2.5 I2VA, Stable Audio 3, Kokoro-82M) on Apple Silicon/CUDA, plus live WordPress FSE builder & Modal/RunPod overflow.",
   "author": {
     "name": "Anass Kartit",
