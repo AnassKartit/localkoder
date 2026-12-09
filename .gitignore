@@ -55,6 +55,7 @@ voices/
 *.jpeg
 *.webp
 *.gif
+!assets/demo.gif
 *.wav
 *.mp3
 *.mp4

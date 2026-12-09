@@ -10,6 +10,12 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
 [![Server RSS](https://img.shields.io/badge/Server%20RSS-39.5%20MB%20%C2%B7%200%25%20CPU-38bdf8.svg)](#benchmarks-24-gb-macbook-pro-m4-pro)
 
+<br />
+
+<img src="assets/demo.gif" width="820" alt="LocalKoder live demo on a stock 24 GB MacBook Pro M4 Pro: Qwen4-35B-A3B, FLUX.2, LTX-2.5 I2VA, Safe GPU Swap, and 4D WebGL2" />
+
+*Recorded live on a stock 24 GB MacBook Pro M4 Pro (0 cloud APIs, 0 Metal panics) · [Download full 1080p demo MP4](https://github.com/AnassKartit/localkoder/releases/download/v0.6.0/LocalKoder-v0.6.0-demo-1080p.mp4)*
+
 </div>
 
 ---
